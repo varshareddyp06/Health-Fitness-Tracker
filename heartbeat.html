@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Rate Tracker</title>
+    <style>
+        /* General body and background styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffeb3b, #ff7043); /* Soft gradient background */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Container styles */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Heart Icon Styling */
+        .heart-icon {
+            font-size: 50px;
+            color: #e91e63; /* Pink heart color */
+            margin-bottom: 20px;
+        }
+
+        /* Title styling */
+        h1 {
+            font-size: 36px;
+            color: #388e3c;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Card styles */
+        .card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .card h2 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Form input and button styling */
+        form input, form button {
+            padding: 10px;
+            font-size: 1.2em;
+            margin: 10px 0;
+            width: 60%;
+            max-width: 300px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+
+        form button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #45a049;
+        }
+
+        /* Link styling */
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Heart symbol before the title -->
+        <div class="heart-icon">&#10084;</div> <!-- Heart symbol (❤️) -->
+
+        <h1>Heart Rate Tracker</h1>
+
+        <form id="heartbeat-form">
+            <input type="number" id="heart-rate" placeholder="Heart Rate (BPM)" required>
+            <button type="submit">Submit</button>
+        </form>
+
+        <!-- Feedback card -->
+        <div id="heartbeat-feedback" class="card">
+            <h2>Feedback</h2>
+            <p></p> <!-- Feedback message will go here -->
+        </div>
+
+        <!-- Points card -->
+        <div id="heartbeat-points" class="card">
+            <h2>Points</h2>
+            <p></p> <!-- Points will go here -->
+        </div>
+
+        <!-- Result card -->
+        <div id="heartbeat-result" class="card">
+            <h2>Result</h2>
+            <p></p> <!-- Result message will go here -->
+        </div>
+
+        <a href="index2.html">Back to Home</a>
+    </div>
+
+    <script>
+        document.getElementById('heartbeat-form')?.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Get the heart rate value
+            const heartRate = parseInt(document.getElementById('heart-rate').value);
+            let feedback = '';
+            let points = 0;
+            let result = '';
+
+            // Check the heart rate and assign appropriate feedback, points, and result
+            if (heartRate >= 70 && heartRate <= 100) {
+                feedback = 'Your heart rate is in a healthy range.';
+                points = 10;
+                result = 'Healthy Heart Rate: A normal resting heart rate is typically between 70 and 100 beats per minute.';
+            } else if (heartRate < 60) {
+                feedback = 'Your heart rate is below the normal range. You may be resting or it could indicate a health issue.';
+                points = 5;
+                result = 'Low Heart Rate: A resting heart rate below 60 BPM could be normal for athletes but might require consultation if not.';
+            } else {
+                feedback = 'Your heart rate is above the normal range. Please consider consulting a healthcare provider.';
+                points = 0;
+                result = 'High Heart Rate: A resting heart rate above 100 BPM could be a sign of stress, anxiety, or an underlying health issue.';
+            }
+             // Store the points in localStorage
+             let currentPoints = parseInt(localStorage.getItem('points')) || 0; // Get current points
+            currentPoints += points; // Add new points to current points
+            localStorage.setItem('points', currentPoints); // Save the updated points to localStorage
+
+            // Update the DOM elements with the feedback, points, and result
+            document.getElementById('heartbeat-feedback').querySelector('p').textContent = feedback;
+            document.getElementById('heartbeat-points').querySelector('p').textContent = `Points: ${points}`;
+            document.getElementById('heartbeat-result').querySelector('p').textContent = result;
+        });
+    </script>
+</body>
+</html>

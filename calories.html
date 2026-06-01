@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Calorie Calculator</title> <!-- Fire emoji with HTML entity -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* General body and background styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #f7c8a2, #f3e9d2); /* Soft gradient for a fresh feel */
+            color: #333;
+            margin: 0;
+            height: 100%;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #006400; /* Dark green for health */
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            margin-bottom: 20px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border-color: #4CAF50;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #index-result {
+            margin-top: 20px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+
+        /* Aesthetic link styling */
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Icon styles */
+        .activity-icon {
+            font-size: 30px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calorie Burn Calculator &#128293;</h1>
+        
+        <label for="activity">Select Activity:</label>
+        <select id="activity">
+            <option value="walking">&#x1F6B6; Walking (3.5 mph)</option>
+            <option value="brisk_walking">&#x1F6B6;&#x200D;&#x1F3FB; Brisk Walking (4 mph)</option>
+            <option value="running_5">&#x1F3C3; Running (5 mph)</option>
+            <option value="running_6">&#x1F3C3;&#x200D;&#x2642;&#xFE0F; Running (6 mph)</option>
+            <option value="cycling_moderate">&#x1F6B4; Cycling (moderate)</option>
+            <option value="cycling_vigorous">&#x1F6B4;&#x200D;&#x2642;&#xFE0F; Cycling (vigorous)</option>
+            <option value="swimming">&#x1F3CA; Swimming (moderate)</option>
+            <option value="weightlifting">&#x1F4AA; Weightlifting</option>
+            <option value="yoga">&#x1F9D8; Yoga</option>
+            <option value="jumping_rope">&#x1F93C; Jumping Rope</option>
+            <option value="dancing">&#x1F483; Dancing</option>
+        </select>
+
+        <label for="duration">Duration (minutes):</label>
+        <input type="number" id="duration" min="1" placeholder="Enter duration in minutes">
+
+        <button onclick="calculateCalories()">Calculate Calories Burned</button>
+
+        <div id="index-result"></div> <!-- Result will be displayed here -->
+        <a href="index2.html">BACK TO HOME</a>
+    </div>
+
+    <script>
+        function calculateCalories() {
+            // Get the selected activity and duration
+            const activity = document.getElementById('activity').value;
+            const duration = parseInt(document.getElementById('duration').value);
+
+            // Check if the duration is a valid number
+            if (isNaN(duration) || duration <= 0) {
+                alert("Please enter a valid duration.");
+                return;
+            }
+
+            // Define calorie burn rates per minute for each activity
+            const calorieRates = {
+                walking: 4.3,         // calories burned per minute for walking
+                brisk_walking: 5.0,   // brisk walking
+                running_5: 8.0,       // running at 5 mph
+                running_6: 10.0,      // running at 6 mph
+                cycling_moderate: 7.0, // moderate cycling
+                cycling_vigorous: 10.0, // vigorous cycling
+                swimming: 7.5,        // swimming (moderate)
+                weightlifting: 3.5,   // weightlifting
+                yoga: 2.5,            // yoga
+                jumping_rope: 12.0,   // jumping rope
+                dancing: 6.0          // dancing
+            };
+
+            // Check if the selected activity exists in the calorieRates object
+            if (!calorieRates[activity]) {
+                alert("Selected activity is not recognized.");
+                return;
+            }
+
+            // Calculate the calories burned
+            const caloriesBurned = calorieRates[activity] * duration;
+
+            // Display the result in the result div
+            const resultElement = document.getElementById('index-result');
+            if (resultElement) {
+                resultElement.innerHTML = `You have burned ${caloriesBurned.toFixed(2)} calories in ${duration} minutes of ${activity.replace(/_/g, ' ').toUpperCase()}.`;
+            } else {
+                alert("Result element not found.");
+            }
+             // Store the points in localStorage
+             let currentPoints = parseInt(localStorage.getItem('points')) || 0; // Get current points
+            currentPoints += points; // Add new points to current points
+            localStorage.setItem('points', currentPoints); // Save the updated points to localStorage
+
+        }
+    </script>
+</body>
+</html>
